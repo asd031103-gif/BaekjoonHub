@@ -1,0 +1,33 @@
+# 백준허브가 올린 .sql 풀이를 세서 badge.json·today.json·sql.svg·README 목록 갱신 → 프로필 README가 읽음
+name: solved-badge
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 15 * * *'   # 한국 시간 자정 → "오늘 +N" 초기화
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: badge
+jobs:
+  badge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Build card & badges
+        run: python3 scripts/card.py
+      - name: Commit if changed
+        run: |
+          git add badge.json today.json sql.svg README.md
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "chore: update solved badge"
+          for i in 1 2 3; do
+            timeout 30 git push && exit 0
+            timeout 30 git pull --rebase -q || true
+          done
+          exit 1
