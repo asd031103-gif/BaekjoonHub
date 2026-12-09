@@ -11,9 +11,10 @@
 ## 📝 풀이 목록
 
 <!-- SOLVED:START -->
-**총 1문제** · Lv.1: 1
+**총 2문제** · Lv.1: 2
 
 | # | 문제 | 난이도 | 푼 날짜 | 풀이 |
 |---|---|---|---|---|
 | 1 | [모든 레코드 조회하기](https://school.programmers.co.kr/learn/courses/30/lessons/59034) | Lv.1 | 2026-12-09 | [모든 레코드 조회하기.sql](<프로그래머스/1/59034. 모든 레코드 조회하기/모든 레코드 조회하기.sql>) |
+| 2 | [역순 정렬하기](https://school.programmers.co.kr/learn/courses/30/lessons/59035) | Lv.1 | 2026-12-09 | [역순 정렬하기.sql](<프로그래머스/1/59035. 역순 정렬하기/역순 정렬하기.sql>) |
 <!-- SOLVED:END -->
